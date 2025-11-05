@@ -26,6 +26,12 @@ namespace MiniDashboard.Infrastructure.Persistence
                 entity.Property(e => e.Name).IsRequired().HasMaxLength(256);
                 entity.Property(e => e.Description).HasMaxLength(1000);
                 entity.Property(e => e.Price).HasColumnType("decimal(18, 2)");
+                // --- Seeding Data ---
+                entity.HasData(
+                    new { Id = 1, Name = "Laptop Dock", Description = "High-speed USB-C docking station.", Price = 149.99m },
+                    new { Id = 2, Name = "Mechanical Keyboard", Description = "TKL keyboard with brown switches.", Price = 95.50m },
+                    new { Id = 3, Name = "4K Monitor", Description = "27-inch 4K UHD display.", Price = 450.00m }
+                );
             });
 
             base.OnModelCreating(modelBuilder);
