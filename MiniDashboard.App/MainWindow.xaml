@@ -71,7 +71,8 @@
                       IsReadOnly="True"
                       Height="400"
                       Margin="0,0,0,10"
-                      x:Name="ItemsDataGrid">
+                      x:Name="ItemsDataGrid"
+                      AutomationProperties.AutomationId="ItemsDataGrid">
                 <!-- Added x:Name for reference below -->
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40"/>
@@ -92,7 +93,7 @@
             </DataGrid>
 
             <!-- Add New Button -->
-            <Button Content="+ Add New Item" Command="{Binding StartAddCommand}" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+            <Button x:Name="AddButton" Content="+ Add New Item" AutomationProperties.AutomationId="AddButton" Command="{Binding StartAddCommand}" HorizontalAlignment="Left" Margin="0,0,0,10"/>
 
         </StackPanel>
 
@@ -108,18 +109,19 @@
             </TextBlock>
 
             <TextBlock Text="Name:" Margin="0,5,0,2"/>
-            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox x:Name="NameInput" AutomationProperties.AutomationId="NameInput" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
 
             <TextBlock Text="Description:" Margin="0,10,0,2"/>
-            <TextBox Text="{Binding Description}" TextWrapping="Wrap" AcceptsReturn="True" Height="80"/>
+            <TextBox x:Name="DescriptionInput" AutomationProperties.AutomationId="DescriptionInput" Text="{Binding Description}" TextWrapping="Wrap" AcceptsReturn="True" Height="80"/>
 
             <TextBlock Text="Price:" Margin="0,10,0,2"/>
-            <TextBox Text="{Binding Price, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBox x:Name="PriceInput" AutomationProperties.AutomationId="PriceInput" Text="{Binding Price, UpdateSourceTrigger=PropertyChanged}" />
 
             <!-- Save and Cancel Buttons -->
             <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
                 <!-- Command binding MUST point back to the MainViewModel, NOT the EditItem DataContext -->
-                <Button Content="Save" 
+                <Button x:Name="SaveButton" Content="Save" 
+                        AutomationProperties.AutomationId="SaveButton"
                         Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}, Path=DataContext.SaveItemCommand}" 
                         IsEnabled="{Binding IsValid}"/>
                 <Button Content="Cancel" 
